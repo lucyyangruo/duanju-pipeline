@@ -1,0 +1,54 @@
+# EP15 粗剪 v3 的剪辑表（用户最终认可的版本）。改一行，重跑 python tools/cut.py EP15。
+output: edit/EP15_rough_v3.mp4
+size: [720, 1280]
+fps: auto              # 以导入素材为准：G02–G05、B02 是 24 帧，G01 是 30 帧 → 24 帧
+black: 0.5             # 场次之间闪黑（用户指定）
+end_black: 1.0
+loudnorm: -16
+
+sources:
+  G01: videos/EP15_G01_erchun-tehui_15s_v1.mp4
+  G02: videos/EP15_G02_erchun-tehui_15s_v1.mp4
+  G03: videos/EP15_G03_erchun-chengmeng_30s_v1.mp4
+  G04: videos/EP15_G04_erchun-tehui_30s_v1.mp4
+  G05: videos/EP15_G05_erchun-tehui_30s_v1.mp4
+  B02: videos/EP15_B02_erchun-chengmeng_4s_v1.mp4
+
+segments:
+  # ── 场次一：城里走廊 ⇄ 货车（电话交叉剪）──
+  - {name: S1-01 短信, src: G01, in: 0.00, out: 1.75}
+  - {name: S1-02 收据进包 L1, src: G02, in: 0.30, out: 5.00}
+  - {name: S1-03 格兰特 L2, src: G01, in: 2.60, out: 6.20}
+  - {name: S1-04 克莱尔 L3, src: G02, in: 8.75, out: 10.90}
+  - {name: S1-05 脱西装交给迪恩, src: G01, in: 7.10, out: 11.20}    # 出点在他弯腰拿工装之前（工装穿帮）
+  - {black: true}
+  # ── 场次二：院中上午 ──
+  - {name: S2-01 进院, src: G03, in: 0.00, out: 3.17, mute: [[0.0, 2.6]], amb: [G03, 27.4]}   # 全景里多出的人声换环境声
+  - {name: S2-02 布列塔尼 L5, src: B02, in: 0.10, out: 4.00}                                # 补镜（服装）
+  - {name: S2-03 克莱尔 L6, src: G03, in: 6.50, out: 10.04}
+  - {name: S2-04 玛格丽特 L7, src: G03, in: 10.12, out: 14.79}      # 用户：保留原镜头完整
+  - {name: S2-05 沃尔特 L8, src: G03, in: 14.87, out: 18.13}
+  - {name: S2-06 戴尔 L9, src: G03, in: 18.17, out: 21.25}         # 紧接上一镜取，沃尔特台词尾音连上
+  - {name: S3-01 让门 L10 进屋, src: G03, in: 22.60, out: 26.95}
+  # ── 场次三：玄关（和场次二连续，不切黑；跳过 G04 0–1.04 重复的进门）──
+  - {name: S3-02 证件和照片, src: G04, in: 1.08, out: 3.50}
+  - {name: S3-03 门把手, src: G04, in: 3.58, out: 5.84}
+  - {name: S3-04 L11, src: G04, in: 6.30, out: 9.45}
+  - {name: S3-05 沃尔特 L12, src: G04, in: 9.58, out: 12.00}
+  - {name: S3-06 转身 L13, src: G04, in: 12.60, out: 18.45}
+  - {name: S3-07 科迪 L14, src: G04, in: 18.90, out: 21.67}
+  - {name: S3-08 克莱尔 L15, src: G04, in: 21.90, out: 23.67}
+  - {name: S3-09 科迪露馅, src: G04, in: 23.75, out: 25.42}
+  - {name: S3-10 L16, src: G04, in: 25.50, out: 27.79}
+  - {name: S3-11 出门, src: G04, in: 27.87, out: 29.80, mute: [[28.45, 29.80]], amb: [G04, 2.0]}
+  - {black: true}
+  # ── 场次四：院中午后（不加时间字幕）──
+  - {name: S4-01 格兰特进院, src: G05, in: 1.80, out: 5.25}
+  - {name: S4-02 科迪 L17, src: G05, in: 5.33, out: 7.21}
+  - {name: S4-03 格兰特 OS, src: G05, in: 8.00, out: 13.20}
+  - {name: S4-04 克莱尔 L19 ★, src: G05, in: 13.90, out: 17.50}
+  - {name: S4-05 交箱子, src: G05, in: 17.58, out: 19.71}
+  - {name: S4-06 沃尔特拍欠条, src: G05, in: 19.90, out: 25.38}
+  # S4-07 IOU 俯拍特写：用户删掉（手和中景对不上）
+  - {name: S4-08 三人反应, src: G05, in: 27.92, out: 29.90}
+  - {black: true, end: true}

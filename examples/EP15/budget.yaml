@@ -1,0 +1,7 @@
+# 每集一份，放在 episodes/<集>/budget.yaml。每集预算可以不一样。
+total: 300              # 本集总预算（单位见 channels.yaml 的 currency）
+reserve: 0.30           # 补镜预留：小于 1 表示比例，大于等于 1 表示金额
+max_takes: 1            # 第一批每条最多生成几次（含重试）
+max_patch_takes: 2      # 每条补镜（B 开头）最多生成几次
+image_budget: 20        # 图像改图预算，从总预算里扣
+confirm_over: 0         # 单次提交金额超过这个数就必须人工确认；0 = 每次都要确认

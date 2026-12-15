@@ -1,0 +1,261 @@
+# 《赛道之外，遇见你》EP15 的结构化分镜（回填示例）。
+# 导演手册给人看；这份给脚本用：pack / lint / gen / review 都读它。
+episode: EP15
+title: Her No Isn't for Sale
+assets_dir: assets                 # 相对本剧集目录；把《v1资产》解压到 episodes/EP15/assets/
+
+voices:                            # 有音色参考的人（相对 assets_dir）
+  克莱尔: 音频/克莱尔.mp3
+  格兰特: 音频/格兰特.mp3
+  沃尔特: 音频/沃尔特（Walter）.mp3
+  戴尔: 音频/戴尔.mp3
+  迪恩: 音频/迪恩.mp3
+voice_desc:                        # 没有音色参考的人：全集固定的一句描述
+  玛格丽特: 五十多岁美国女性，声音偏低、温和略沙，语速慢，开口时有一点抖，越说越稳
+  布列塔尼: 二十多岁美国女性，声音偏高、带笑、尾音上扬，语速快
+  科迪: 二十出头美国男性，嗓音偏粗、吊儿郎当，语速快，句尾含混
+gender:                            # 审片时核对说话人性别
+  克莱尔: 女
+  玛格丽特: 女
+  布列塔尼: 女
+  格兰特: 男
+  迪恩: 男
+  沃尔特: 男
+  戴尔: 男
+  科迪: 男
+
+forbid: [工牌, 档案袋, 房卡, 钥匙]  # 画面里不该出现的东西：提示词里一个字都不提（台词里可以）
+posture:                           # 每个出现的镜头里都要写进去
+  布列塔尼: 不坐下
+  戴尔: 不坐下
+similar_people:                    # 外形相近、每镜要重复服装区分点
+  - names: [布列塔尼, 开衫女邻居]
+    keys: {布列塔尼: 粉色吊带, 开衫女邻居: 米色针织开衫}
+
+entries:
+
+  - id: G01
+    channel: erchun-tehui
+    duration: 15
+    scene: 城里会议室外走廊
+    images:
+      - P-格兰特-总裁西装三视图.png
+      - P-迪恩.png
+      - 接戏空镜/C1-C2_走廊_取工装前.png
+      - T-格兰特手机短信.png
+    audios: [格兰特]
+    shots:
+      - {id: S1-01, t: [0.5, 2.5], framing: 特写, people: [格兰特]}
+      - id: S1-03
+        t: [2.5, 7.0]
+        framing: 近景
+        people: [格兰特]
+        lines: [{who: 格兰特, to: 克莱尔, text: "I'm not proposing. Not paying anyone. Just coming as a friend."}]
+      - id: S1-05
+        t: [7.0, 14.5]
+        framing: 中景
+        people: [格兰特, 迪恩]
+        lines: [{who: 格兰特, to: 迪恩, text: "Keep Aiden with you today."}]
+
+  - id: G02
+    channel: erchun-tehui
+    duration: 15
+    scene: 旧货车驾驶室
+    images:
+      - P-克莱尔.png
+      - P-玛格丽特（Margaret）.png
+      - S-旧货车驾驶室_清晨.png
+      - T-玛格丽特斜挎布包.png
+      - T-车队保证金收据.png
+    audios: [克莱尔]
+    shots:
+      - id: S1-02
+        t: [0.5, 6.0]
+        framing: 中近景双人
+        people: [克莱尔, 玛格丽特]
+        lines: [{who: 克莱尔, to: 格兰特, text: "Heading back for Mom's papers. That proposal thing? ……Not my idea."}]
+      - {id: S1-04a, t: [6.0, 9.0], framing: 近景, people: [克莱尔], note: 静音反应镜}
+      - id: S1-04
+        t: [9.0, 13.5]
+        framing: 近景
+        people: [克莱尔, 玛格丽特]
+        lines: [{who: 克莱尔, to: 格兰特, text: "Then come. Just don't answer for me."}]
+
+  - id: G03
+    channel: erchun-tehui
+    duration: 30
+    scene: 农舍院中（上午）→ 门廊
+    images:
+      - P-克莱尔.png
+      - P-玛格丽特（Margaret）.png
+      - P-布列塔尼（Brittany）.png
+      - P-沃尔特（Walter）.png
+      - P-戴尔（Dale）.png
+      - P-科迪（Cody）.png
+      - EP15_C3_邻居四人合图.png
+      - S-农舍院中_上午.png
+      - combos/G03_道具合图_清单行李箱布包.png
+      - T-克莱尔手机展示收据.png
+    audios: [克莱尔, 沃尔特, 戴尔]
+    shots:
+      - {id: S2-01, t: [0.5, 3.0], framing: 全景,
+         people: [克莱尔, 玛格丽特, 布列塔尼, 沃尔特, 戴尔, 科迪, 开衫女邻居, 草帽男邻居, 围裙女邻居, 拿手机的邻居]}
+      - id: S2-02
+        t: [3.0, 6.5]
+        framing: 中景
+        people: [布列塔尼, 开衫女邻居, 草帽男邻居, 围裙女邻居]
+        lines: [{who: 布列塔尼, to: 邻居, text: "Seventy grand wasn't enough. Now the mechanic's coming."}]
+      - id: S2-03
+        t: [6.5, 10.0]
+        framing: 中近景
+        people: [克莱尔, 布列塔尼, 玛格丽特]
+        lines: [{who: 克莱尔, to: 布列塔尼, text: "No second proposal. ……Let them hear it."}]
+      - id: S2-04
+        t: [10.0, 14.5]
+        framing: 近景
+        people: [玛格丽特, 沃尔特, 克莱尔]
+        lines: [{who: 玛格丽特, to: 沃尔特, text: "I'm going with my daughter. My choice. ……Walter. The key."}]
+      - id: S2-05
+        t: [14.5, 18.0]
+        framing: 中近景
+        people: [沃尔特, 科迪]
+        lines: [{who: 沃尔特, to: 玛格丽特, text: "Twenty years, and you just walk? Who pays Dale?"}]
+      - id: S2-06
+        t: [18.0, 22.5]
+        framing: 中近景
+        people: [克莱尔, 戴尔]
+        lines: [{who: 戴尔, to: 沃尔特, text: "Give me the IOU."}]
+      - id: S3-01
+        t: [22.5, 27.0]
+        framing: 中景
+        people: [沃尔特, 玛格丽特, 克莱尔, 戴尔]
+        lines: [{who: 沃尔特, to: 玛格丽特, text: "Get your papers. Then we talk."}]
+
+  - id: G04
+    channel: erchun-tehui
+    duration: 30
+    scene: 农舍玄关
+    images:
+      - P-玛格丽特（Margaret）.png
+      - P-克莱尔.png
+      - P-沃尔特（Walter）.png
+      - P-科迪（Cody）.png
+      - P-戴尔（Dale）.png
+      - 接戏空镜/C5_玄关_取照片前.png
+      - EP15_C5v2_道具合图_证件袋照片行李箱布包.png
+    audios: [克莱尔, 沃尔特]
+    shots:
+      - {id: S3-02, t: [0.5, 3.0], framing: 中景, people: [玛格丽特, 克莱尔, 沃尔特]}
+      - {id: S3-03, t: [3.0, 5.5], framing: 近景, people: [玛格丽特]}
+      - id: S3-04
+        t: [5.5, 9.0]
+        framing: 近景
+        people: [玛格丽特]
+        lines: [{who: 玛格丽特, to: 沃尔特, text: "Where's the bedroom key? My clothes are in there."}]
+      - id: S3-05
+        t: [9.0, 12.0]
+        framing: 近景
+        people: [沃尔特]
+        lines: [{who: 沃尔特, to: 玛格丽特, text: "Settle the debt. Then I open the door."}]
+      - id: S3-06
+        t: [12.0, 17.0]
+        framing: 中近景→近景
+        camera: 变速慢推
+        people: [玛格丽特, 克莱尔]
+        lines: [{who: 玛格丽特, to: 沃尔特, text: "You want to talk money? Bring the numbers. ……And the signatures."}]
+      - id: S3-07
+        t: [17.0, 20.5]
+        framing: 中景
+        people: [科迪, 克莱尔, 沃尔特]
+        lines: [{who: 科迪, to: 克莱尔, text: "C'mon, sis. You brought him so somebody pays, right?"}]
+      - id: S3-08
+        t: [20.5, 23.0]
+        framing: 近景
+        people: [克莱尔, 科迪]
+        lines: [{who: 克莱尔, to: 科迪, text: "Who told you about the repair file?"}]
+      - {id: S3-09, t: [23.0, 24.5], framing: 近景, people: [科迪]}
+      - id: S3-10
+        t: [24.5, 27.5]
+        framing: 近景
+        people: [玛格丽特, 克莱尔, 沃尔特]
+        lines: [{who: 玛格丽特, to: 沃尔特, text: "Keep the clothes. ……You don't keep me."}]
+      - {id: S3-11, t: [27.5, 29.5], framing: 中景, people: [玛格丽特, 克莱尔, 沃尔特]}
+
+  - id: G05
+    channel: erchun-tehui
+    duration: 30
+    peak: true
+    scene: 农舍院中（午后）
+    images:
+      - P-克莱尔.png
+      - P-玛格丽特（Margaret）.png
+      - P-格兰特.png
+      - P-沃尔特（Walter）.png
+      - P-戴尔（Dale）.png
+      - P-科迪（Cody）.png
+      - P-布列塔尼（Brittany）.png
+      - EP15_C3_邻居四人合图.png
+      - edited/S-农舍院中_午后_桌面已清空.png
+      - EP15_C7起_道具合图_证件袋照片行李箱布包旧车.png
+      - T-C9_欠条拍桌特写916_遮签名版.png
+    audios: [克莱尔, 沃尔特, 格兰特]
+    shots:
+      - {id: S4-01, t: [0.5, 3.5], framing: 全景,
+         people: [克莱尔, 玛格丽特, 格兰特, 沃尔特, 戴尔, 科迪, 布列塔尼, 开衫女邻居, 草帽男邻居, 围裙女邻居, 拿手机的邻居]}
+      - id: S4-02
+        t: [3.5, 5.5]
+        framing: 中景
+        people: [科迪, 布列塔尼]
+        lines: [{who: 科迪, to: 邻居, text: "Told you. The broke mechanic."}]
+      - id: S4-03
+        t: [5.5, 10.0]
+        framing: 近景
+        camera: 焦点转换＋缓慢推镜
+        people: [格兰特]
+        os: {who: 格兰特, text: "I still owe her the truth. ……Who I am."}
+      - id: S4-04
+        t: [10.0, 14.5]
+        framing: 中景
+        people: [克莱尔, 玛格丽特, 格兰特, 开衫女邻居]
+        lines: [{who: 克莱尔, to: 邻居, text: "He's my friend. Not a proposal, not a payment. ……Our call."}]
+      - {id: S4-05, t: [14.5, 17.0], framing: 中近景, people: [玛格丽特, 格兰特]}
+      - id: S4-06
+        t: [17.0, 23.5]
+        framing: 中景→特写
+        camera: 急推＋回弹
+        people: [沃尔特, 克莱尔, 玛格丽特]
+        lines: [{who: 沃尔特, to: 克莱尔, text: "You wanna take her? Pay up first."},
+                {who: 沃尔特, to: 克莱尔, text: "……You don't sign, your mechanic pays."}]
+      - {id: S4-07, t: [23.5, 25.5], framing: 特写, people: [沃尔特]}
+      - {id: S4-08, t: [25.5, 28.0], framing: 中景, people: [克莱尔, 格兰特, 玛格丽特, 沃尔特, 戴尔]}
+
+  # ───── 补镜 ─────
+  - id: B01                      # 方案：G01 拿工装违反物理；用户选择剪辑躲开，没生成
+    channel: erchun-chengmeng
+    duration: 5
+    images:
+      - P-格兰特-总裁西装三视图.png
+      - P-迪恩.png
+      - 接戏空镜/C1-C2_走廊_取工装前.png
+      - refs/EP15_B01_参考帧_G01_10.85s.png
+    audios: [格兰特]
+    shots:
+      - id: S1-05b
+        t: [0.3, 5.0]
+        framing: 中近景
+        people: [格兰特, 迪恩]
+        lines: [{who: 格兰特, to: 迪恩, text: "Keep Aiden with you today."}]
+
+  - id: B02                      # G03 布列塔尼服装串人
+    channel: erchun-chengmeng
+    duration: 4
+    images:
+      - P-布列塔尼（Brittany）.png
+      - EP15_C3_邻居四人合图.png
+      - S-农舍院中_上午.png
+    shots:
+      - id: S2-02
+        t: [0.3, 4.0]
+        framing: 中景
+        people: [布列塔尼, 草帽男邻居, 围裙女邻居]
+        lines: [{who: 布列塔尼, to: 邻居, text: "Seventy grand wasn't enough. Now the mechanic's coming."}]

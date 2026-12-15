@@ -1,0 +1,431 @@
+# 渠道配置 v1。复制为 config/channels.yaml 后按需删改（channels.yaml 不进版本库）。
+# ─────────────────────────────────────────────────────────────
+# 渠道 = 一家上游（站点）× 一个模型 × 一把密钥。
+#   provider:  站点适配器文件名，tools/providers/<站点>.py（每家上游一个文件）
+#   每家上游的接口说明：docs/channels/<站点>.md；接新上游：docs/接入新渠道.md
+#   poll_interval / timeout / max_parallel 可以按渠道写，没写用 defaults；并发按渠道分组限制。
+# 密钥只用环境变量占位 ${XXX_API_KEY}，不要写进文件。填好后  python tools/gen.py test <渠道名>。
+# ─────────────────────────────────────────────────────────────
+
+defaults:
+  poll_interval: 20        # 秒
+  timeout: 3600            # 单条最长观察秒数（超时不算失败，之后 gen.py resume 继续查）
+  max_parallel: 4          # 每个渠道同时在跑的任务数
+  currency: 元               # 每集预算的币种（各中转站都直接取人民币报价）
+  # 渠道币种不是“元”时按这里换算；渠道币种不在这里就拒绝报价（不会让它提交）
+  # cmaker 的“点”：用户确认约 1 积分 = 1 元
+  fx: {点: 1}
+  # gen.py image 不写 --channel 时按顺序选第一个可用的：本机有 codex 用 codex，否则用中转站生图模型
+  image_channels: [image-codex, image-cmaker]
+
+channels:
+
+  # ═════════════ 站点 cmaker：诚迈 cmaker 聚合平台（docs/channels/cmaker.md）═════════════
+  # 同一平台两把密钥分开计价：ERCHUN_API_KEY（erchun-key）、LYR_API_KEY（lyr-key），同一模型两把 Key 价格不同。
+
+  # 按条主力：官转特价 Seedance 2.5（2026-12-09 起替换已下架的“特惠版”）
+  # 平台支持 4–30 秒同价，按条划分仍用 15 / 30 秒；平均出片约 20+ 分钟
+  erchun-tehui:
+    kind: video
+    provider: cmaker
+    currency: 点
+    billing: per_entry
+    durations: [15, 30]
+    max_images: 30
+    max_audios: 10
+    base: "https://cmaker.tk66.cn/v1"
+    headers: {Authorization: "Bearer ${ERCHUN_API_KEY}"}
+    model: "官转特价:Seedance 2.5 - xuanxuan"
+    resolution: 720p
+    aspect_ratio: "9:16"
+    timeout: 5400
+    poll_interval: 30
+    price: {source: provider}
+
+  lyr-tehui:                      # 同上，用 lyr-key 计价
+    kind: video
+    provider: cmaker
+    currency: 点
+    billing: per_entry
+    durations: [15, 30]
+    max_images: 30
+    max_audios: 10
+    base: "https://cmaker.tk66.cn/v1"
+    headers: {Authorization: "Bearer ${LYR_API_KEY}"}
+    model: "官转特价:Seedance 2.5 - xuanxuan"
+    resolution: 720p
+    aspect_ratio: "9:16"
+    timeout: 5400
+    poll_interval: 30
+    price: {source: provider}
+
+  # SD 2.5 承梦：按秒（4–30s），补镜、单句对白、反打
+  erchun-chengmeng:
+    kind: video
+    provider: cmaker
+    currency: 点
+    billing: per_second
+    durations: [4, 30]
+    max_images: 30
+    max_audios: 10
+    base: "https://cmaker.tk66.cn/v1"
+    headers: {Authorization: "Bearer ${ERCHUN_API_KEY}"}
+    model: "SD 2.5 线路1-承梦"
+    resolution: 720p
+    send_resolution: true
+    aspect_ratio: "9:16"
+    price: {source: provider}
+
+  # 解说剧降本：承梦 480p
+  lyr-chengmeng-480p:
+    kind: video
+    provider: cmaker
+    currency: 点
+    billing: per_second
+    durations: [4, 30]
+    max_images: 30
+    max_audios: 10
+    base: "https://cmaker.tk66.cn/v1"
+    headers: {Authorization: "Bearer ${LYR_API_KEY}"}
+    model: "SD 2.5 线路1-承梦"
+    resolution: 480p
+    send_resolution: true
+    aspect_ratio: "9:16"
+    price: {source: provider}
+
+  lyr-chongliang:               # Seedance 2.5 冲量版-2，按条（erchun 4.2 / lyr 3.6）；支持哪几档时长平台没写，先按 15/30
+    kind: video
+    provider: cmaker
+    currency: 点
+    billing: per_entry
+    durations: [15, 30]
+    max_images: 30
+    max_audios: 10
+    base: "https://cmaker.tk66.cn/v1"
+    headers: {Authorization: "Bearer ${LYR_API_KEY}"}
+    model: "Seedance 2.5 冲量版-2"
+    resolution: 720p
+    aspect_ratio: "9:16"
+    timeout: 5400
+    poll_interval: 30
+    price: {source: provider}
+
+  lyr-xuan2:                    # 轩渠道2 Seedance2.5 特价按秒（erchun 0.49 / lyr 0.42 每秒，480p/720p 同价）
+    kind: video
+    provider: cmaker
+    currency: 点
+    billing: per_second
+    durations: [4, 30]
+    max_images: 30
+    max_audios: 10
+    base: "https://cmaker.tk66.cn/v1"
+    headers: {Authorization: "Bearer ${LYR_API_KEY}"}
+    model: "轩渠道2 Seedance2.5 特价按秒"
+    resolution: 720p
+    send_resolution: true
+    aspect_ratio: "9:16"
+    timeout: 5400
+    poll_interval: 30
+    price: {source: provider}
+
+  lyr-huoshan:                  # 火山2.5官转，按秒 720p（erchun 0.81 / lyr 0.69）
+    kind: video
+    provider: cmaker
+    currency: 点
+    billing: per_second
+    durations: [4, 30]
+    max_images: 30
+    max_audios: 10
+    base: "https://cmaker.tk66.cn/v1"
+    headers: {Authorization: "Bearer ${LYR_API_KEY}"}
+    model: "火山2.5官转"
+    resolution: 720p
+    send_resolution: true
+    aspect_ratio: "9:16"
+    timeout: 5400
+    poll_interval: 30
+    price: {source: provider}
+
+  erchun-chongliang:               # Seedance 2.5 冲量版-2，按条（erchun 4.2 / lyr 3.6）；支持哪几档时长平台没写，先按 15/30
+    kind: video
+    provider: cmaker
+    currency: 点
+    billing: per_entry
+    durations: [15, 30]
+    max_images: 30
+    max_audios: 10
+    base: "https://cmaker.tk66.cn/v1"
+    headers: {Authorization: "Bearer ${ERCHUN_API_KEY}"}
+    model: "Seedance 2.5 冲量版-2"
+    resolution: 720p
+    aspect_ratio: "9:16"
+    timeout: 5400
+    poll_interval: 30
+    price: {source: provider}
+
+  erchun-xuan2:                    # 轩渠道2 Seedance2.5 特价按秒（erchun 0.49 / lyr 0.42 每秒，480p/720p 同价）
+    kind: video
+    provider: cmaker
+    currency: 点
+    billing: per_second
+    durations: [4, 30]
+    max_images: 30
+    max_audios: 10
+    base: "https://cmaker.tk66.cn/v1"
+    headers: {Authorization: "Bearer ${ERCHUN_API_KEY}"}
+    model: "轩渠道2 Seedance2.5 特价按秒"
+    resolution: 720p
+    send_resolution: true
+    aspect_ratio: "9:16"
+    timeout: 5400
+    poll_interval: 30
+    price: {source: provider}
+
+  erchun-huoshan:                  # 火山2.5官转，按秒 720p（erchun 0.81 / lyr 0.69）
+    kind: video
+    provider: cmaker
+    currency: 点
+    billing: per_second
+    durations: [4, 30]
+    max_images: 30
+    max_audios: 10
+    base: "https://cmaker.tk66.cn/v1"
+    headers: {Authorization: "Bearer ${ERCHUN_API_KEY}"}
+    model: "火山2.5官转"
+    resolution: 720p
+    send_resolution: true
+    aspect_ratio: "9:16"
+    timeout: 5400
+    poll_interval: 30
+    price: {source: provider}
+
+  # 中转站生图：agent / 本机没有生图能力时的默认生图渠道（人物三视图、道具、场景改图）
+  image-cmaker:
+    kind: image
+    provider: cmaker
+    currency: 点
+    billing: per_image
+    base: "https://cmaker.tk66.cn/v1"
+    headers: {Authorization: "Bearer ${ERCHUN_API_KEY}"}
+    model: "TT Image 2.5-必安"
+    quality: 2k
+    aspect_ratio: "2:3"
+    max_parallel: 4
+    timeout: 900
+    poll_interval: 10
+    price: {source: provider}
+
+  # ═════════════ 站点 codex：本机 Codex 生图（docs/channels/codex.md）═════════════
+  image-codex:
+    kind: image
+    provider: codex
+    billing: per_image
+    timeout: 900
+    max_parallel: 3
+    price: {source: static, per_image: 0}
+
+  # ═════════════ 方舟协议的中转站 ═════════════
+  # 素材默认发到 Vercel 临时地址（asset_host 不写 = vercel，用完 30 分钟自动删）。*.vercel.app 在国内被墙，
+  # 国内上游拉不到时该渠道改 asset_host: data（base64）——以试片结果为准。
+  # 计价按 token：tokens/秒 = 宽 × 高 × 24 / 1024（720p 竖屏 21600），价格写 price.per_million_tokens（元/百万）
+  # 官方价目表：2.5 720p ¥1.51/秒 = ¥70/百万 token（输入不含视频）
+  # 失败任务不扣费 → refund_on_fail: true
+
+  # 站点 jurilu：巨日禄 drawstar（docs/channels/jurilu.md）分组 seedance2 0.7 倍：2.5 720p ¥49/百万 token ≈ ¥1.06/秒
+  jurilu-sd25:
+    kind: video
+    provider: jurilu
+    billing: per_second
+    durations: [4, 30]
+    max_images: 9
+    max_audios: 3
+    base: "https://ai.drawstar.tech/doubao"
+    headers: {Authorization: "Bearer ${JURILU_API_KEY}"}
+    model: doubao-seedance-2-5-260628
+    resolution: 720p
+    aspect_ratio: "9:16"
+    currency: 元
+    refund_on_fail: true
+    timeout: 5400
+    poll_interval: 30
+    price: {per_million_tokens: 49}
+
+  # 站点 wetoken（docs/channels/wetoken.md）：模型说明写“不含视频 ¥70/百万 token”，价目表却是“按次 ¥7/次”。
+  # 先按 ¥70/百万（≈¥1.51/秒，较贵的口径）报价，试片后看费用流水定
+  wetoken-sd25:
+    kind: video
+    provider: wetoken
+    billing: per_second
+    durations: [4, 30]
+    max_images: 9
+    max_audios: 3
+    base: "https://www.wetoken.top"
+    headers: {Authorization: "Bearer ${WETOKEN_API_KEY}"}
+    model: doubao-seedance-2-5-260628
+    resolution: 720p
+    aspect_ratio: "9:16"
+    currency: 元
+    refund_on_fail: true
+    timeout: 5400
+    poll_interval: 30
+    price: {per_million_tokens: 70}
+
+  # 站点 whatstoken：汕头（docs/channels/whatstoken.md）模型广场切 CNY 显示的人民币价（720p 无参考视频）
+  #   official ¥65.81/百万 ≈ ¥1.42/秒；economy ¥42.92/百万 ≈ ¥0.93/秒（便宜但出片速度不稳）
+  whatstoken-sd25:
+    kind: video
+    provider: whatstoken
+    billing: per_second
+    durations: [4, 30]
+    max_images: 9
+    max_audios: 3
+    base: "https://www.whatstoken.ai"
+    headers: {Authorization: "Bearer ${WHATSTOKEN_API_KEY}"}
+    model: seedance-2.5-official
+    resolution: 720p
+    aspect_ratio: "9:16"
+    currency: 元
+    refund_on_fail: true
+    timeout: 5400
+    poll_interval: 30
+    price: {per_million_tokens: 65.81}
+
+  whatstoken-sd25-economy:
+    kind: video
+    provider: whatstoken
+    billing: per_second
+    durations: [4, 30]
+    max_images: 9
+    max_audios: 3
+    base: "https://www.whatstoken.ai"
+    headers: {Authorization: "Bearer ${WHATSTOKEN_API_KEY}"}
+    model: seedance-2.5-economy
+    resolution: 720p
+    aspect_ratio: "9:16"
+    currency: 元
+    refund_on_fail: true
+    timeout: 7200
+    poll_interval: 30
+    price: {per_million_tokens: 42.92}
+
+  # special：火山引擎线路 8.7 折，720p 无参考视频 $9.309/百万 = ¥62.26（CNY 显示价）≈ ¥1.34/秒
+  whatstoken-sd25-special:
+    kind: video
+    provider: whatstoken
+    billing: per_second
+    durations: [4, 30]
+    max_images: 9
+    max_audios: 3
+    base: "https://www.whatstoken.ai"
+    headers: {Authorization: "Bearer ${WHATSTOKEN_API_KEY}"}
+    model: seedance-2.5-special
+    resolution: 720p
+    aspect_ratio: "9:16"
+    currency: 元
+    refund_on_fail: true
+    timeout: 5400
+    poll_interval: 30
+    price: {per_million_tokens: 62.26}
+
+  # 站点 runy：深圳（docs/channels/runy.md）站点 WAF 拦海外 IP → 经 tailnet 上的国内机器（<国内代理机>）ssh -D 代理
+  # 2.5 标准版单价站点未公布，只能试片后从余额变化反推：先按官方价 ¥70/百万 估价（偏高），试片后改
+  runy-sd25:
+    kind: video
+    provider: runy
+    billing: per_second
+    durations: [4, 30]
+    max_images: 9
+    max_audios: 3
+    base: "https://runy.yitd.cn"
+    headers: {Authorization: "Bearer ${RUNY_API_KEY}"}
+    model: doubao-seedance-2-5
+    resolution: 720p
+    aspect_ratio: "9:16"
+    proxy: "socks5h://127.0.0.1:1081"
+    proxy_ssh: "root@<国内代理机tailnet地址>"
+    currency: 元
+    refund_on_fail: true
+    timeout: 5400
+    poll_interval: 30
+    price: {per_million_tokens: 70}      # 估价，待试片核实
+
+  runy-sd25-flash:
+    kind: video
+    provider: runy
+    billing: per_second
+    durations: [4, 30]
+    max_images: 9
+    max_audios: 3
+    base: "https://runy.yitd.cn"
+    headers: {Authorization: "Bearer ${RUNY_API_KEY}"}
+    model: doubao-seedance-2.5-flash
+    resolution: 720p
+    aspect_ratio: "9:16"
+    proxy: "socks5h://127.0.0.1:1081"
+    proxy_ssh: "root@<国内代理机tailnet地址>"
+    currency: 元
+    refund_on_fail: true
+    timeout: 5400
+    poll_interval: 30
+    price: {per_million_tokens: 46}
+
+  # ═════════════ 站点 zizi：字字动画（docs/channels/zizi.md）自有 /v8 协议，按秒，价格实时查 /api/pricing ═════════════
+  # 模型名里带分辨率；2.5 720p ¥1.06/秒，优惠版 720p ¥0.68/秒；失败自动退款
+  zizi-sd25-youhui:
+    kind: video
+    provider: zizi
+    billing: per_second
+    durations: [4, 15]
+    max_images: 9
+    max_audios: 3
+    base: "https://zizidonghua.com"
+    headers: {Authorization: "Bearer ${ZIZI_API_KEY}"}
+    model: doubao-seedance-2-5-优惠版-720p
+    aspect_ratio: "9:16"
+    currency: 元
+    refund_on_fail: true
+    timeout: 5400
+    poll_interval: 30
+    price: {source: provider}
+
+  zizi-sd25:
+    kind: video
+    provider: zizi
+    billing: per_second
+    durations: [4, 15]
+    max_images: 9
+    max_audios: 3
+    base: "https://zizidonghua.com"
+    headers: {Authorization: "Bearer ${ZIZI_API_KEY}"}
+    model: doubao-seedance-2-5-720p
+    aspect_ratio: "9:16"
+    currency: 元
+    refund_on_fail: true
+    timeout: 5400
+    poll_interval: 30
+    price: {source: provider}
+
+  # ═════════════ 站点 xoras：Xoras（docs/channels/xoras.md）/v1/video/generations，按秒 ═════════════
+  # 价目表和余额显示“$”，但站点配置 price=1、usd_exchange_rate=1：支付宝/微信充 ¥1 得 $1 额度 → 按元记
+  # seedance-2.5（分组 Seedance满血 ×1.00）：480p 0.4 / 720p 0.8 / 1080p 1.9 元/秒；首次充值时核对一次
+  # 素材走 Vercel（参考图也可 base64；参考音频只收 URL）
+  xoras-sd25:
+    kind: video
+    provider: xoras
+    billing: per_second
+    durations: [4, 30]
+    max_images: 30
+    max_audios: 10
+    base: "https://api.aixoras.com"
+    headers: {Authorization: "Bearer ${XORAS_API_KEY}"}
+    model: seedance-2.5
+    resolution: 720p
+    aspect_ratio: "9:16"
+    currency: 元
+    refund_on_fail: true
+    timeout: 5400
+    poll_interval: 30
+    price: {per_second: 0.8}
+
+  # ═════════════ 待接入的上游 ═════════════
+  # 每家：复制 tools/providers/_template.py 和 docs/channels/_模板.md，再在这里加渠道。

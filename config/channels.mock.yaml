@@ -1,0 +1,233 @@
+# 只给 mock_api.py 试跑用：DJ_CHANNELS=config/channels.mock.yaml
+defaults:
+  poll_interval: 1
+  timeout: 60
+  max_parallel: 3
+  currency: 点
+  fx: {元: 1, USD: 7.2}
+  image_channels: [image-codex-missing, cm-image]
+channels:
+  erchun-tehui:
+    kind: video
+    provider: mock
+    billing: per_entry
+    durations:
+    - 15
+    - 30
+    max_images: 30
+    base: http://127.0.0.1:8765
+    headers:
+      Authorization: Bearer mock
+    price:
+      source: api
+      request:
+        method: GET
+        url: '{base}/v1/price?model={model}&duration={duration}'
+      value_path: data.price
+    submit:
+      method: POST
+      url: '{base}/v1/video/generations'
+      fields:
+        model: sd25-tehui
+        prompt: '{prompt}'
+        duration: '{duration}'
+        ratio: '9:16'
+      image_field: images
+      audio_field: audios
+      task_id_path: data.task_id
+    poll:
+      method: GET
+      url: '{base}/v1/tasks/{task_id}'
+      status_path: data.status
+      done_values:
+      - succeeded
+      - success
+      - completed
+      - done
+      fail_values:
+      - failed
+      - error
+      - canceled
+      video_url_path: data.video_url
+      cost_path: data.cost
+      error_path: data.error
+  erchun-chengmeng:
+    kind: video
+    provider: mock
+    billing: per_second
+    durations:
+    - 4
+    - 15
+    max_images: 9
+    base: http://127.0.0.1:8765
+    headers:
+      Authorization: Bearer mock
+    price:
+      source: static
+      per_second: 0.8
+    submit:
+      method: POST
+      url: '{base}/v1/video/generations'
+      fields:
+        model: sd25-chengmeng
+        prompt: '{prompt}'
+        duration: '{duration}'
+        ratio: '9:16'
+      image_field: images
+      audio_field: audios
+      task_id_path: data.task_id
+    poll:
+      method: GET
+      url: '{base}/v1/tasks/{task_id}'
+      status_path: data.status
+      done_values:
+      - succeeded
+      - success
+      - completed
+      - done
+      fail_values:
+      - failed
+      - error
+      - canceled
+      video_url_path: data.video_url
+  image-edit:
+    kind: image
+    provider: mock
+    billing: per_image
+    base: http://127.0.0.1:8765
+    headers:
+      Authorization: Bearer mock
+    price:
+      source: static
+      per_image: 0.5
+    submit:
+      method: POST
+      url: '{base}/v1/images/edits'
+      fields:
+        model: image-edit
+        prompt: '{prompt}'
+      image_field: image
+      mask_field: mask
+      task_id_path: data.task_id
+    poll:
+      method: GET
+      url: '{base}/v1/tasks/{task_id}'
+      status_path: data.status
+      done_values:
+      - succeeded
+      - success
+      - completed
+      - done
+      fail_values:
+      - failed
+      - error
+      - canceled
+      image_url_path: data.image_url
+  cm-tejia:
+    kind: video
+    provider: cmaker
+    billing: per_entry
+    durations: [15, 30]
+    max_images: 30
+    base: http://127.0.0.1:8765/cm/v1
+    headers: {Authorization: Bearer mock}
+    model: 官转特价:Seedance 2.5 - xuanxuan
+    aspect_ratio: '9:16'
+    poll_interval: 1
+    max_parallel: 1     # 验证按渠道限流
+    price: {source: provider}
+  cm-chengmeng-480p:
+    kind: video
+    provider: cmaker
+    billing: per_second
+    durations: [4, 30]
+    base: http://127.0.0.1:8765/cm/v1
+    headers: {Authorization: Bearer mock}
+    model: SD 2.5 线路1-承梦
+    resolution: 480p
+    send_resolution: true
+    poll_interval: 1
+    price: {source: provider}
+  cm-image:
+    kind: image
+    provider: cmaker
+    billing: per_image
+    base: http://127.0.0.1:8765/cm/v1
+    headers: {Authorization: Bearer mock}
+    model: TT Image 2.5-必安
+    quality: 2k
+    poll_interval: 1
+    price: {source: provider}
+  image-codex-missing:          # 模拟“本机没有 codex”：available 返回 False，自动落到 cm-image
+    kind: image
+    provider: codex
+    billing: per_image
+    codex_bin: /nonexistent/codex
+    price: {source: static, per_image: 0}
+  ark-yuan:                     # 方舟协议，元计价，data URL 传素材
+    kind: video
+    provider: arkmock
+    billing: per_second
+    durations: [4, 30]
+    max_images: 30
+    max_audios: 10
+    base: http://127.0.0.1:8765/ark
+    headers: {Authorization: Bearer mock}
+    model: doubao-seedance-2-5-260628
+    resolution: 720p
+    aspect_ratio: '9:16'
+    asset_host: data
+    currency: 元
+    poll_interval: 1
+    max_parallel: 2
+    price: {per_million_tokens: 49}
+  ark-usd:                      # 同上，美元计价，验证汇率换算
+    kind: video
+    provider: arkmock
+    billing: per_second
+    durations: [4, 30]
+    base: http://127.0.0.1:8765/ark
+    headers: {Authorization: Bearer mock}
+    model: seedance-2.5-official
+    resolution: 720p
+    asset_host: data
+    currency: USD
+    poll_interval: 1
+    price: {per_million_tokens: 9.844}
+  ark-nofx:                     # 没有汇率的币种：必须拒绝报价
+    kind: video
+    provider: arkmock
+    billing: per_second
+    durations: [4, 30]
+    base: http://127.0.0.1:8765/ark
+    headers: {Authorization: Bearer mock}
+    model: x
+    asset_host: data
+    currency: EUR
+    price: {per_million_tokens: 1}
+  zz-720p:
+    kind: video
+    provider: zizi
+    billing: per_second
+    durations: [4, 15]
+    base: http://127.0.0.1:8765/zz
+    headers: {Authorization: Bearer mock}
+    model: doubao-seedance-2-5-720p
+    aspect_ratio: '9:16'
+    asset_host: data
+    currency: 元
+    poll_interval: 1
+    price: {source: provider}
+  xo-720p:                      # Xoras：图 base64、音频本应走 Vercel，mock 里全用 data
+    kind: video
+    provider: xoras
+    billing: per_second
+    durations: [4, 30]
+    base: http://127.0.0.1:8765/xo
+    headers: {Authorization: Bearer mock}
+    model: seedance-2.5
+    resolution: 720p
+    asset_host: {image: data, audio: data}
+    currency: 元
+    poll_interval: 1
+    price: {per_second: 0.8}

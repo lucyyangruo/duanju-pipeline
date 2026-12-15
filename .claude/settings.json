@@ -1,0 +1,49 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(python tools/gen.py run:*)",
+      "Bash(python3 tools/gen.py run:*)",
+      "Bash(python tools/gen.py resume:*)",
+      "Bash(python3 tools/gen.py resume:*)",
+      "Bash(python tools/gen.py image:*)",
+      "Bash(python3 tools/gen.py image:*)",
+      "Bash(python tools/feishu.py put:*)",
+      "Bash(python3 tools/feishu.py put:*)",
+      "Bash(python tools/feishu.py import-md:*)",
+      "Bash(python3 tools/feishu.py import-md:*)",
+      "Bash(python tools/feishu.py mkdir:*)",
+      "Bash(python3 tools/feishu.py mkdir:*)",
+      "Bash(python tools/feishu.py login:*)",
+      "Bash(python3 tools/feishu.py login:*)"
+    ],
+    "allow": [
+      "Bash(python tools/lint.py:*)",
+      "Bash(python3 tools/lint.py:*)",
+      "Bash(python tools/pack.py:*)",
+      "Bash(python3 tools/pack.py:*)",
+      "Bash(python tools/budget.py:*)",
+      "Bash(python3 tools/budget.py:*)",
+      "Bash(python tools/gen.py plan:*)",
+      "Bash(python3 tools/gen.py plan:*)",
+      "Bash(python tools/gen.py test:*)",
+      "Bash(python3 tools/gen.py test:*)",
+      "Bash(python tools/review.py:*)",
+      "Bash(python3 tools/review.py:*)",
+      "Bash(python tools/cut.py:*)",
+      "Bash(python3 tools/cut.py:*)",
+      "Bash(ffprobe:*)",
+      "Bash(python tools/feishu.py status:*)",
+      "Bash(python3 tools/feishu.py status:*)",
+      "Bash(python tools/feishu.py meta:*)",
+      "Bash(python3 tools/feishu.py meta:*)",
+      "Bash(python tools/feishu.py pull:*)",
+      "Bash(python3 tools/feishu.py pull:*)",
+      "Bash(python tools/gen.py models:*)",
+      "Bash(python3 tools/gen.py models:*)"
+    ],
+    "deny": [
+      "Edit(episodes/*/ledger.jsonl)",
+      "Write(episodes/*/ledger.jsonl)"
+    ]
+  }
+}

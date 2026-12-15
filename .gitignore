@@ -1,0 +1,6 @@
+config/channels.yaml
+episodes/*
+!episodes/.gitkeep
+__pycache__/
+*.pyc
+.venv/
